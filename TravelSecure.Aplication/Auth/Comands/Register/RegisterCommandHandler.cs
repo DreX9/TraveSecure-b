@@ -6,6 +6,10 @@ using TravelSecure.Core.Interfaces;
 
 namespace TravelSecure.Aplication.Auth.Comands.Register;
 
+/// <summary>
+/// Handler que procesa el comando de registro. Valida el email, encripta la contraseña
+/// y guarda el nuevo usuario en la base de datos.
+/// </summary>
 public class RegisterCommandHandler : IRequestHandler<RegisterCommand, RegisterResponse>
 {
     private readonly IUserRepository _userRepository;
@@ -19,12 +23,14 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, RegisterR
 
     public async Task<RegisterResponse> Handle(RegisterCommand request, CancellationToken cancellationToken)
     {
+        // Verificar si el email ya existe en el sistema
         var emailExists = await _userRepository.EmailExistsAsync(request.Email);
         if (emailExists)
         {
             throw new InvalidOperationException("El email ya está registrado.");
         }
 
+        // Crear nueva instancia de usuario con datos del comando
         var user = new UserEntity
         {
             Name = request.Name,
@@ -33,8 +39,10 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, RegisterR
             Password = string.Empty
         };
 
+        // Encriptar la contraseña usando el algoritmo de ASP.NET Core Identity (PBKDF2)
         user.Password = _passwordHasher.HashPassword(user, request.Password);
 
+        // Guardar usuario en la base de datos
         await _userRepository.AddAsync(user);
 
         return new RegisterResponse
@@ -48,3 +56,4 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, RegisterR
         };
     }
 }
+

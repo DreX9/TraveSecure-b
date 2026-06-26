@@ -10,6 +10,10 @@ using TravelSecure.Infrastructure.Data;
 
 namespace TravelSecure.Infrastructure.Repositories
 {
+    /// <summary>
+    /// Implementación del repositorio de usuarios. Gestiona todas las operaciones de acceso a datos
+    /// para la entidad UserEntity, interactuando directamente con la base de datos a través de Entity Framework.
+    /// </summary>
     public class UserRepository : IUserRepository
     {
         private readonly AppDbContext _context;

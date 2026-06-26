@@ -8,6 +8,11 @@ using TravelSecure.Infrastructure.Repositories;
 
 namespace TravelSecure.Infrastructure;
 
+/// <summary>
+/// Clase de extensión que configura la inyección de dependencias para la capa Infrastructure.
+/// Registra el contexto de base de datos, repositorios y servicios de autenticación.
+/// Se utiliza en Program.cs para inicializar todos los servicios de infraestructura.
+/// </summary>
 public static class DependencyInyection
 {
     public static IServiceCollection AddInfrestructureDI(this IServiceCollection services, IConfiguration configuration)
