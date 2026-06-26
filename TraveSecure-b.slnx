@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="TravelSecure.Api/TravelSecure.Api.csproj" />
+  <Project Path="TravelSecure.Aplication/TravelSecure.Aplication.csproj" />
+  <Project Path="TravelSecure.Core/TravelSecure.Core.csproj" />
+  <Project Path="TravelSecure.Infrastructure/TravelSecure.Infrastructure.csproj" />
+</Solution>
