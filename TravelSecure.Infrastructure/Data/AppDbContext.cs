@@ -8,6 +8,10 @@ using TravelSecure.Core.Entities;
 
 namespace TravelSecure.Infrastructure.Data
 {
+    /// <summary>
+    /// Contexto de Entity Framework Core que gestiona la interacción con la base de datos SQL Server.
+    /// Define las entidades, sus configuraciones, relaciones y restricciones.
+    /// </summary>
     public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
     {
         public DbSet<UserEntity> UserEntity { get; set; }
