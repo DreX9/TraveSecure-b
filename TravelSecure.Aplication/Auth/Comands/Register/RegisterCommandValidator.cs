@@ -17,11 +17,6 @@ public class RegisterCommandValidator : AbstractValidator<RegisterCommand>
             .NotEmpty().WithMessage("El nombre es obligatorio.")
             .MaximumLength(100);
 
-        // Validar apellido: obligatorio y máximo 100 caracteres
-        RuleFor(x => x.Lastname)
-            .NotEmpty().WithMessage("El apellido es obligatorio.")
-            .MaximumLength(100);
-
         // Validar email: obligatorio, formato válido y máximo 200 caracteres
         RuleFor(x => x.Email)
             .NotEmpty().WithMessage("El email es obligatorio.")
@@ -32,5 +27,14 @@ public class RegisterCommandValidator : AbstractValidator<RegisterCommand>
         RuleFor(x => x.Password)
             .NotEmpty().WithMessage("La contraseña es obligatoria.")
             .MinimumLength(6).WithMessage("La contraseña debe tener al menos 6 caracteres.");
+
+        // Validar DNI: obligatorio y exactamente 8 dígitos
+        RuleFor(x => x.Dni)
+            .NotEmpty().WithMessage("El DNI es obligatorio.")
+            .Matches("^[0-9]{8}$").WithMessage("El DNI debe tener exactamente 8 dígitos.");
+
+        // Validar empresa de transporte: obligatoria
+        RuleFor(x => x.TransportCompany)
+            .NotEmpty().WithMessage("La empresa de transporte es obligatoria.");
     }
 }

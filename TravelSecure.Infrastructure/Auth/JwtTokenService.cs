@@ -40,7 +40,7 @@ public class JwtTokenService : ITokenService
             new(ClaimTypes.Name, user.Email),
 
             // Nombre completo como claim personalizado
-            new("fullName", $"{user.Name} {user.Lastname}".Trim())
+            new("fullName", user.Name.Trim())
         };
 
         // Crear la clave de seguridad a partir del SecretKey (no menos de 32 caracteres)

@@ -30,11 +30,6 @@ namespace TravelSecure.Infrastructure.Data
                 .HasMaxLength(100);
 
             modelBuilder.Entity<UserEntity>()
-                .Property(u => u.Lastname)
-                .IsRequired()
-                .HasMaxLength(100);
-
-            modelBuilder.Entity<UserEntity>()
                 .Property(u => u.Email)
                 .IsRequired()
                 .HasMaxLength(200);
@@ -42,6 +37,15 @@ namespace TravelSecure.Infrastructure.Data
             modelBuilder.Entity<UserEntity>()
                 .Property(u => u.Password)
                 .IsRequired();
+
+            modelBuilder.Entity<UserEntity>()
+                .Property(u => u.Dni)
+                .IsRequired()
+                .HasMaxLength(8);
+
+            modelBuilder.Entity<UserEntity>()
+                .Property(u => u.TransportCompany)
+                .HasMaxLength(200);
 
             modelBuilder.Entity<UserEntity>()
                 .Property(u => u.RefreshToken)
