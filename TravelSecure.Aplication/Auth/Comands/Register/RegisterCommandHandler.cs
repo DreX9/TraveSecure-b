@@ -34,9 +34,11 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, RegisterR
         var user = new UserEntity
         {
             Name = request.Name,
-            Lastname = request.Lastname,
             Email = request.Email,
-            Password = string.Empty
+            Password = string.Empty,
+            Dni = request.Dni,
+            License = request.License,
+            TransportCompany = request.TransportCompany
         };
 
         // Encriptar la contraseña usando el algoritmo de ASP.NET Core Identity (PBKDF2)
@@ -50,8 +52,10 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, RegisterR
             Message = "Registro exitoso",
             UserId = user.Id,
             Name = user.Name,
-            Lastname = user.Lastname,
             Email = user.Email,
+            Dni = user.Dni,
+            License = user.License?.ToString(),
+            TransportCompany = user.TransportCompany,
             Password = user.Password
         };
     }
