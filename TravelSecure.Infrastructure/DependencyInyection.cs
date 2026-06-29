@@ -21,7 +21,7 @@ public static class DependencyInyection
 
         services.AddDbContext<AppDbContext>(options =>
         {
-            options.UseSqlServer("Server=.;Database=ClimateDb;User Id=sa;Password=admin123; TrustServerCertificate=True;");
+            options.UseSqlServer("Server=localhost\\SQLEXPRESS;Database=TravelSecureDb;Trusted_Connection=True;TrustServerCertificate=True;");
         });
 
         services.AddScoped<IUserRepository, UserRepository>();
