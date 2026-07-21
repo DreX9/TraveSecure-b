@@ -25,6 +25,7 @@ public static class DependencyInyection
         });
 
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IIncidentRepository, IncidentRepository>();
         services.AddScoped<ITokenService, JwtTokenService>();
 
         return services;
