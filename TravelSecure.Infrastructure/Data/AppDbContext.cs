@@ -15,6 +15,7 @@ namespace TravelSecure.Infrastructure.Data
     public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
     {
         public DbSet<UserEntity> UserEntity { get; set; }
+        public DbSet<TravelSecure.Core.Entities.IncidentEntity> IncidentEntity { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -50,6 +51,34 @@ namespace TravelSecure.Infrastructure.Data
             modelBuilder.Entity<UserEntity>()
                 .Property(u => u.RefreshToken)
                 .HasMaxLength(500);
+
+            // Configuración de la entidad IncidentEntity
+            modelBuilder.Entity<TravelSecure.Core.Entities.IncidentEntity>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+
+                entity.Property(e => e.UserId)
+                      .IsRequired();
+
+                entity.Property(e => e.Type)
+                      .IsRequired()
+                      .HasConversion<int>();
+
+                entity.Property(e => e.Description)
+                      .HasMaxLength(1000)
+                      .IsRequired(false);
+
+                entity.Property(e => e.Latitude)
+                      .IsRequired();
+
+                entity.Property(e => e.Longitude)
+                      .IsRequired();
+
+                entity.Property(e => e.CreatedAt)
+                      .IsRequired();
+
+                entity.HasIndex(e => e.CreatedAt);
+            });
         }
 
 

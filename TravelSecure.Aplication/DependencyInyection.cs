@@ -18,6 +18,10 @@ public static class DependencyInyection
         // Registrar HttpClient factory para consumir servicios HTTP externos
         services.AddHttpClient();
 
+        // Registrar servicios específicos de Application
+        services.AddScoped<TravelSecure.Core.Interfaces.IIncidentService, TravelSecure.Aplication.Incidents.Services.IncidentService>();
+
+
         return services;
     }
 }
